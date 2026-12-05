@@ -4,11 +4,28 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=api",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md}\"",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "infra:status": "docker compose ps",
+    "db:generate": "bun run --filter=api db:generate",
+    "db:migrate": "bun run --filter=api db:migrate",
+    "db:studio": "bun run --filter=api db:studio",
+    "db:reset": "docker compose down -v postgres && docker compose up -d --wait postgres && bun run db:migrate",
+    "lint:commit": "commitlint --last",
+    "prepare": "husky"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
     "prettier": "3.9.6",
     "turbo": "^2.11.13",
     "typescript": "7.0.2"
@@ -25,5 +42,10 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "minimatch": "11.0.10",
+    "tmp": "0.2.7",
+    "undici": "6.29.2"
+  }
 }

@@ -26,6 +26,7 @@ coverage
 out/
 build
 dist
+*.tsbuildinfo
 
 
 # Debug
@@ -36,3 +37,10 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Espelho local de .agents/skills para o Claude Code (junction)
+.claude/skills
+
+# Artefatos gerados pelos agentes (/cto-audit, security-deps-auditor)
+.cto-audit/
+.security-deps/

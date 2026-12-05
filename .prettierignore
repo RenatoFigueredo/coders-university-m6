@@ -1,0 +1,19 @@
+node_modules/
+.next/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+bun.lock
+.husky/
+migrations/meta/
+
+# Skills de terceiros: mantidas como vieram da origem.
+.agents/skills/
+
+# Artefatos gerados pelos agentes.
+.cto-audit/
+.security-deps/
+
+# Bloco gerenciado pelo Turborepo: reescrito na proxima invocacao de agente.
+AGENTS.md
